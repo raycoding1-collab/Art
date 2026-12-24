@@ -1,0 +1,11 @@
+img/
+vid/
+clip/
+out/
+qc/
+sh/
+build/*
+!build/arms.json
+!build/wave.json
+!build/lum.json
+__pycache__/

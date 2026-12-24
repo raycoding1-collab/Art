@@ -1,0 +1,4 @@
+import librosa,numpy as np,sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import film as F
+wav=sys.argv[1] if len(sys.argv)>1 else F.P+'build/score.wav'; y,sr=librosa.load(wav,sr=24000,mono=True); h=120
+C=sorted(set([0,192,F.B0,F.S0,F.W0,F.C0,F.V0]+[F.S0+a for a in (576,)]+[F.V0+c[0] for c in F.CV]+[F.C0+562+4*j for j in range(18)])); o=librosa.onset.onset_strength(y=y,sr=sr,hop_length=h,n_fft=512); on=librosa.onset.onset_detect(onset_envelope=o,sr=sr,hop_length=h,units='time',delta=.02); on=np.r_[0,on]
+c=np.array(C)/24; d=np.array([on[np.abs(on-x).argmin()]-x for x in c])*1000; print('picture hits',len(c),'| within half a frame',int((np.abs(d)<=21).sum()),'| within one frame',int((np.abs(d)<=42).sum()),'| median ms %.1f'%np.median(np.abs(d))); print('further away:',[(C[i],round(float(d[i]))) for i in range(len(C)) if abs(d[i])>42])
