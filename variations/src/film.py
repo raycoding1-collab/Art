@@ -52,15 +52,16 @@ def branch(f):
     return o*VG
 def prologue(f):
     """two strikes. The first fades to a dim afterglow under the words, the second starts the journey"""
-    def strike(k): return 0. if k<0 else min((k+1)/3,1)*(.13+.95*np.exp(-k/7.)+.32*np.exp(-((k-9)/3.)**2))
-    L=strike(f) if f<192 else max(strike(f-192),ease((f-200)/70.)*.98); L*=1-.45*ease((f-60)/90.) if f<192 else 1
-    o=branch(f) if f>150 else pic('bolt_purple',_pm(f),None,40.)*VG
+    def strike(k): return 0. if k<0 else min((k+1)/3,1)*(.20+.88*np.exp(-k/7.)+.32*np.exp(-((k-9)/3.)**2))
+    L=strike(f) if f<192 else max(strike(f-192),ease((f-200)/70.)*.98); L*=1-.30*ease((f-60)/110.) if f<192 else 1
+    if 20<f<192: L+=sum(.17*(1-np.exp(-(f-a+1)/1.5))*np.exp(-(f-a)/15.) for a in (24,78,120,154,172) if f>=a)      # distant sheet lightning, one for each chord
+    q=0. if f<=130 else 1. if f>=190 else ease((f-130)/60.); o=(branch(f)*q if q>0 else 0)+(pic('bolt_purple',_pm(f),None,40.)*VG*(1-q) if q<1 else 0)
     k=f if f<192 else f-192; r=yy-(CY-980)-2150*min((k+1)/4.,1); return o*L*(1-smooth(-260,60,r))[...,None]*(1-(1-np.float32([1.05,.74,.92]))*(1-min(L,1)))
 def _pm(f): M=cam1(150); T=STM['bolt_purple']; C=M; return np.hstack([C[:,:2]@T[:,:2],(C[:,:2]@T[:,2]+C[:,2])[:,None]])
 # =============================================================== 2. SPIRAL: arms laid over arms; the camera falls along them
 ARM=json.load(open(P+'build/arms.json')); from spiral import SP
-SEG=[(0,'storm42',1.40,2.05),(96,'gal18',.86,1.40),(192,'twin',1.02,1.55),(288,'m51red',.80,.95),(336,'m51core',.95,1.42),(432,'xtal_spiral',2.25,2.85),(480,'typh48',1.10,1.45),(528,'gal22',.95,1.45),
-     (576,'gal1',.98,1.40),(624,'typh43',.80,1.15),(672,'gal108',1.95,2.55),(720,'karman',2.1,1.05)]
+SEG=[(0,'storm42',1.40,2.05),(96,'gal18',.86,1.40),(192,'twin',1.02,1.55),(288,'m51red',.80,.95),(336,'m51core',.95,1.42),(432,'xtal_spiral',2.25,2.85),(480,'hur1',.77,1.0),(528,'gal22',.95,1.45),
+     (576,'gal1',.98,1.40),(624,'typh43',1.0,1.35),(672,'gal108',1.95,2.55),(720,'karman',2.1,1.05)]
 R0P=400.; FLIP=576
 def spz(i,k):
     a,n,s0,s1=SEG[i]; b=SEG[i+1][0] if i+1<len(SEG) else 768; t=(k-a)/(b-a); return s0*(s1/s0)**t*(1+.05*np.exp(-max(k-a,0)/4.))
@@ -120,7 +121,7 @@ def wave(k):
     return o*VG
 # =============================================================== 4. CELL: one cell at a time
 #     start name  centre  scale0 scale1 rotation(deg)
-CS=[(0,'closedcell',None,0,0,0),(48,'opencell2',(.60,.52),2.0,1.75,0),(120,'mud',(.42,.50),1.16,1.24,0),(192,'mcrack',(.50,.468),1.24,1.12,0),(264,'spid_poly',(.40,.50),1.45,1.28,0),(336,'city_grid',(.55,.45),1.15,1.0,0),(408,'spheres',(.47,.469),2.12,2.04,0),(468,'pivot2',(.625,.445),2.35,2.05,0),(528,'webb_y',(.4865,.375),1.02,.512,0)]
+CS=[(0,'closedcell',None,0,0,0),(48,'opencell2',(.60,.52),2.0,1.75,0),(120,'city_grid',(.55,.45),1.15,1.0,0),(192,'mud',(.42,.50),1.16,1.24,0),(264,'spid_poly',(.40,.50),1.45,1.28,0),(336,'mcrack',(.50,.468),1.24,1.12,0),(408,'spheres',(.47,.469),2.12,2.04,0),(468,'pivot2',(.625,.445),2.35,2.05,0),(528,'webb_y',(.4865,.375),1.02,.512,0)]
 def cmat(i,k):
     a,n,c,s0,s1,r=CS[i]
     if n=='closedcell': return wmat(len(WS)-1,768+k)
@@ -161,9 +162,9 @@ def mirror(o,k,M):
 def _s(n,x,y,s,r=0,w=0): return (n,x,y,s,r,w)
 VA=[_s('crab',.525,.50,.78,0,.10),_s('city_orange',.525,.53,1.62,0,.10),_s('galgrn',.503,.505,1.1,0,.10),_s('cells_red',.468,.29,1.75,0,.10),
     _s('snowvalley',.60,.45,1.05),_s('spid_blue',.20,.55,1.35),_s('lena',.42,.42,.86),_s('tissue',.50,.55,.86)]
-VB=[_s('sun1',.60,.50,2.85),_s('gotland',.74,.62,.95),_s('jupv',.50,.50,2.02),_s('veil81',.50,.50,1.0),_s('boil',.50,.45,1.68,90),_s('river_teal',.62,.42,.9),_s('sun2',.45,.50,2.02),_s('icespiral',.48,.45,1.0),_s('typh43',.505,.455,.85),_s('gal40',.415,.445,1.75),_s('treeP',.52,.40,.72),_s('marsflow',.55,.35,1.1)]
+VB=[_s('sun1',.60,.50,2.85),_s('gotland',.74,.62,.95),_s('jupv',.50,.50,2.02),_s('veil81',.50,.50,1.0),_s('boil',.50,.45,1.68,90),_s('river_teal',.62,.42,.9),_s('sun2',.45,.50,2.02),_s('icespiral',.48,.45,1.0),_s('typh43',.505,.455,1.02),_s('gal40',.415,.445,1.75),_s('treeP',.52,.40,.72),_s('marsflow',.55,.35,1.1)]
 VC=['mdune21','trace','horseshoe','web','delta1','snr','namib','arcs','mcrack','hexxtal','betsi','cells_grn','shock_c','ring_g','xtal_spiral','storm42','typh43','galred','m51core','karman','eddyblue','grs','powell1','dendr','river_br','tendril','cells_red','crab_p','city_grid','spid_poly','pivot2','opencell2']
-VCP={'mdune21':(.35,.5,1.15),'trace':(.62,.45,3.0),'horseshoe':(.5,.5,1.5),'web':(.45,.4,1.0),'delta1':(.45,.4,.9),'snr':(.5,.45,.9),'namib':(.4,.72,1.1),'arcs':(.47,.5,.8),'mcrack':(.5,.5,1.05),'hexxtal':(.68,.69,1.4),'betsi':(.55,.4,.7),'cells_grn':(.4,.57,1.12),'shock_c':(.5,.35,.75),'ring_g':(.5,.5,1.95),'xtal_spiral':(.61,.52,2.1),'storm42':(.545,.445,1.5),'typh43':(.505,.455,.9),'galred':(.503,.505,1.05),'m51core':(.507,.36,.95),'karman':(.12,.78,1.6),'eddyblue':(.475,.5,2.2),'grs':(.49,.53,1.7),'powell1':(.65,.62,1.0),'dendr':(.3,.4,1.5),'river_br':(.5,.4,.8),'tendril':(.78,.34,.9),'cells_red':(.77,.53,1.3),'crab_p':(.5,.5,.72),'city_grid':(.55,.5,.85),'spid_poly':(.5,.5,1.2),'pivot2':(.58,.45,1.4),'opencell2':(.6,.5,.9)}
+VCP={'mdune21':(.35,.5,1.15),'trace':(.62,.45,3.0),'horseshoe':(.5,.5,1.5),'web':(.45,.4,1.0),'delta1':(.45,.4,.9),'snr':(.5,.45,.9),'namib':(.4,.72,1.1),'arcs':(.47,.5,.8),'mcrack':(.5,.5,1.05),'hexxtal':(.68,.69,1.4),'betsi':(.55,.4,.7),'cells_grn':(.4,.57,1.12),'shock_c':(.5,.35,.75),'ring_g':(.5,.5,1.95),'xtal_spiral':(.61,.52,2.1),'storm42':(.545,.445,1.5),'typh43':(.505,.455,1.02),'galred':(.503,.505,1.05),'m51core':(.507,.36,.95),'karman':(.12,.78,1.6),'eddyblue':(.475,.5,2.2),'grs':(.49,.53,1.7),'powell1':(.65,.62,1.0),'dendr':(.3,.4,1.5),'river_br':(.5,.4,.8),'tendril':(.78,.34,.9),'cells_red':(.77,.53,1.3),'crab_p':(.5,.5,.72),'city_grid':(.55,.5,.85),'spid_poly':(.5,.5,1.2),'pivot2':(.58,.45,1.4),'opencell2':(.6,.5,.9)}
 _lum=json.load(open(P+'build/lum.json')) if os.path.exists(P+'build/lum.json') else {}
 VC[12:]=sorted(VC[12:],key=lambda n:-_lum.get(n,0))
 CV=[(i*24,24)+v for i,v in enumerate(VA)]+[(192+i*12,12)+v for i,v in enumerate(VB)]+[(336+i*6,6,n,*VCP[n],0,0) for i,n in enumerate(VC[:12])]+[(408+i*3,3,n,*VCP[n],0,0) for i,n in enumerate(VC[12:])]
@@ -195,9 +196,9 @@ def nile(k):
 _ft=lambda y: float(np.interp(y,_y,_F)); LAB=[]
 for _i,_n in enumerate(['lightning, Florida','a river, Utah','a river, Louisiana','a river, Siberia','valleys, Arctic Canada','channels, Mars','brain cells','a tree','a plant, at sunrise']):
     _a=JY[_i]; _b=JY[_i+1]; _u,_w=max(_ft(_a+.10*(_b-_a)),232),_ft(_a+.90*(_b-_a)); LAB.append((int(_u),int(min(_w,1176)),_n))
-LAB+=[(S0+a,S0+b,t) for a,b,t in [(24,84,'a storm, Pacific Ocean'),(118,180,'a galaxy'),(214,276,'a storm, near Iceland'),(306,424,'a galaxy'),(448,476,'a crystal'),(496,524,'a typhoon'),(544,570,'a galaxy'),(592,620,'a galaxy'),(640,668,'a cyclone'),(688,716,'a galaxy'),(738,800,'clouds, Pacific Ocean')]]
+LAB+=[(S0+a,S0+b,t) for a,b,t in [(24,84,'a storm, Pacific Ocean'),(118,180,'a galaxy'),(214,276,'a storm, near Iceland'),(306,424,'a galaxy'),(448,476,'a crystal'),(496,524,'a hurricane'),(544,570,'a galaxy'),(592,620,'a galaxy'),(640,668,'a cyclone'),(688,716,'a galaxy'),(738,800,'clouds, Pacific Ocean')]]
 LAB+=[(W0+a,W0+b,t) for a,b,t in [(80,136,'desert, Namibia'),(176,232,'water'),(272,328,'sand, Mars'),(364,402,'Saturn\u2019s rings'),(436,474,'sea floor, Bahamas'),(508,546,'ice, Antarctica'),(580,618,'clouds, behind an island'),(652,690,'shock waves, two jets'),(724,790,'clouds')]]
-LAB+=[(C0+a,C0+b,t) for a,b,t in [(76,116,'clouds, off Peru'),(148,188,'mud, Florida'),(220,260,'ground, Mars'),(292,332,'frozen ground, Mars'),(364,404,'a city, Arizona'),(432,464,'heart cells'),(492,526,'farm fields, Libya'),(560,664,'a telescope\u2019s mirror')]]
+LAB+=[(C0+a,C0+b,t) for a,b,t in [(76,116,'clouds, off Peru'),(148,188,'a city, Arizona'),(220,260,'mud, Florida'),(292,332,'frozen ground, Mars'),(364,404,'ground, Mars'),(432,464,'heart cells'),(492,526,'farm fields, Libya'),(594,664,'a telescope\u2019s mirror')]]
 LAB+=[(R0+a,R0+b,t) for a,b,t in [(48,112,'galaxies'),(150,206,'a city, Azerbaijan'),(262,372,'the Nile, at night')]]
 def words(im,f):
     T=text

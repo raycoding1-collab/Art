@@ -5,9 +5,10 @@ P=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
 W,H=1080,1920; CX,CY=540.,900.
 cv2.setNumThreads(1)
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32); RHO=np.hypot(xx-CX,yy-CY)+1e-3; TH=np.arctan2(yy-CY,xx-CX); LR=np.log(RHO)
-GAIN={'crab':.72,'nile_ob':.92,'arcs':1.0,'closedcell':.86,'opencell2':.74,'opencell':.8,'mpoly':.72,'ring_g':.88,'eddyblue':2.,'city_grid':1.0,'city_orange':1.3,'gal1':.98,'gal18':.90,'gal22':.86,'galgrn':.95,'karman':.80,'iceswirl':.9,'shock_o':.86,'shock_c':.84,'lena':.92,'mud':.80,'mcrack':.84,'spheres':.90,'city_coast':1.45,'veil81':1.12,'m51core':.74,'m51red':.88,'gal40':.80,'snowvalley':.80,'hexxtal':.72,'sun1':.95,'sun2':.80,'twin':.86,'betsi':.9,'icespiral':.8,'gal108':.92,'pivot2':.86,'dorian':.9,'boil':.95,'trace':.9,'grs':.86,'icefeather':.86,'tree99':.8,'zinniaX':.85,'cells_red':.96,'delta1':.95,'typh43':.74,'typh48':.76,'xtal_spiral':.9,'storm42':.92}
+GAIN={'crab':.72,'nile_ob':.92,'arcs':1.0,'closedcell':.86,'opencell2':.74,'opencell':.8,'mpoly':.72,'ring_g':.88,'eddyblue':2.,'city_grid':1.0,'city_orange':1.3,'gal1':.98,'gal18':.90,'gal22':.86,'galgrn':.95,'karman':.80,'iceswirl':.9,'shock_o':.86,'shock_c':.84,'lena':.92,'mud':.80,'mcrack':.84,'spheres':.90,'city_coast':1.45,'veil81':1.12,'m51core':.74,'m51red':.88,'gal40':.80,'snowvalley':.80,'hexxtal':.72,'sun1':.95,'sun2':.80,'twin':.86,'betsi':.9,'icespiral':.8,'gal108':.92,'pivot2':.86,'dorian':.9,'boil':.95,'trace':.9,'grs':.86,'icefeather':.86,'tree99':.8,'zinniaX':.85,'cells_red':.96,'delta1':.95,'typh43':.90,'hur1':.98,'xtal_spiral':.9,'storm42':.92}
 # black and white point, gamma: hazy satellite pictures get their contrast back
-LEV={'typh48':(.42,1.04,1.5),'typh43':(.28,1.06,1.7),'lee54':(.10,.98,1.25),'xtal_spiral':(.22,.92,1.0),'closedcell':(.06,.98,1.0),'karman':(.04,1.,1.0)}
+LOC={'typh43':(1.4,60),'hur1':(.5,40)}
+LEV={'typh43':(.30,1.10,1.65),'hur1':(.18,1.0,1.25),'lee54':(.10,.98,1.25),'xtal_spiral':(.22,.92,1.0),'closedcell':(.06,.98,1.0),'karman':(.04,1.,1.0)}
 def smooth(a,b,x): t=np.clip((x-a)/(b-a),0,1); return t*t*(3-2*t)
 def ease(t): t=min(max(t,0.),1.); return t*t*(3-2*t)
 _c={}
@@ -28,6 +29,7 @@ def warp(n,M,box=None,interp=None):
     T=M.copy(); T[:,:2]*=2.**l; T[:,2]+=T[:,:2]@np.array([.5,.5])*(1-1/2.**l) if l else 0
     x0,y0,x1,y1=box or (0,0,W,H); T[0,2]-=x0; T[1,2]-=y0
     o=cv2.warpAffine(m[l],T,(x1-x0,y1-y0),flags=interp or (cv2.INTER_CUBIC if s*2**l>1.02 else cv2.INTER_LINEAR)).astype(np.float32)/255
+    if n in LOC: a,b=LOC[n]; o=np.clip(o+a*(o-cv2.GaussianBlur(o,(0,0),b))*(o.sum(2,keepdims=True)>0),0,1.3)       # the soft cloud bands come forward
     if n in LEV: a,b,c=LEV[n]; ins=o.sum(2,keepdims=True)>0; o=np.clip((o-a)/(b-a),0,1.2)**c*ins
     return o*GAIN.get(n.split(':')[0],1.)
 def edge(n,M,soft=150.):

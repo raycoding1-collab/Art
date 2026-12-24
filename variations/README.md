@@ -55,7 +55,6 @@ NASA does not endorse this film. See [NASA's guidelines](https://www.nasa.gov/na
 | AirBOS4: shock waves of a T-38 | NASA/JT Heineck | ACD21-0016-002_F4_P3_RGB_planedrop_cleaned |
 | AirBOS4: shock waves of two T-38s | NASA/JT Heineck | ACD21-0016-003_F4_P4_4-15_12Hprint |
 | James Webb Space Telescope Mirrors Will Piece Together Cosmic Puzzles | NASA/Goddard/Chris Gunn | GSFC_20171208_Archive_e000162 |
-| NASA Spots Typhoon Phanfone Affecting Japan | NASA Goddard Space Flight Center | GSFC_20171208_Archive_e000958 |
 | Grand Swirls from NASA's Hubble | NASA Goddard Space Flight Center | GSFC_20171208_Archive_e001059 |
 | spiral galaxy M83 | NASA, ESA, and the Hubble Heritage Team (STScI/AURA); W. Blair (STScI/Johns Hopkins University) and R. O'Connell (University of Virginia) | GSFC_20171208_Archive_e001262 |
 | "Midget typhoon" in the western Pacific Ocean | NASA/GSFC/Jeff Schmaltz/MODIS Land Rapid Response Team | GSFC_20171208_Archive_e001411 |
@@ -81,6 +80,7 @@ NASA does not endorse this film. See [NASA's guidelines](https://www.nasa.gov/na
 | Phoenix, Arizona, at night | NASA/JSC | iss035e005438 |
 | The Bahamas, from the space station | NASA/Scott Kelly | iss046e009103 |
 | Zinnia flower in Columbus module | NASA/JSC | iss046e017204 |
+| Eye of Hurricane Nigel, 2023 | NASA/JSC | iss069e090102 |
 | The night lights of Baku, Azerbaijan | NASA/JSC | iss069e091732 |
 | The night lights of the Nile | NASA/JSC | iss071e256968 |
 | Neuron-like cells and their neurites | Istituto Italiano di Tecnologia | jsc2022e031232 |

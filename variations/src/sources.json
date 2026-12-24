@@ -144,6 +144,12 @@
   "title": "Lake Sharpe, South Dakota",
   "credit": "NASA/GSFC/METI/ERSDAC/JAROS, and U.S./Japan ASTER Science Team"
  },
+ "hur1": {
+  "nasa_id": "iss069e090102",
+  "title": "Eye of Hurricane Nigel, 2023",
+  "credit": "NASA/JSC",
+  "size": "large"
+ },
  "icefeather": {
   "nasa_id": "GSFC_20171208_Archive_e001938",
   "title": "Matusevich Glacier",
@@ -333,11 +339,6 @@
   "nasa_id": "GSFC_20171208_Archive_e002145",
   "title": "Tropical Cyclone Gelane",
   "credit": "NASA image by Jeff Schmaltz, MODIS Rapid Response Team, Goddard Space Flight Center"
- },
- "typh48": {
-  "nasa_id": "GSFC_20171208_Archive_e000958",
-  "title": "NASA Spots Typhoon Phanfone Affecting Japan",
-  "credit": "NASA Goddard Space Flight Center"
  },
  "veil81": {
   "nasa_id": "GSFC_20171208_Archive_e002064",
