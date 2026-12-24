@@ -7,5 +7,4 @@ sh/
 build/*
 !build/arms.json
 !build/wave.json
-!build/lum.json
 __pycache__/

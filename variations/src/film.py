@@ -165,12 +165,12 @@ VA=[_s('crab',.525,.50,.78,0,.10),_s('city_orange',.525,.53,1.62,0,.10),_s('galg
 VB=[_s('sun1',.60,.50,2.85),_s('gotland',.74,.62,.95),_s('jupv',.50,.50,2.02),_s('veil81',.50,.50,1.0),_s('boil',.50,.45,1.68,90),_s('river_teal',.62,.42,.9),_s('sun2',.45,.50,2.02),_s('icespiral',.48,.45,1.0),_s('typh43',.505,.455,1.02),_s('gal40',.415,.445,1.75),_s('treeP',.52,.40,.72),_s('marsflow',.55,.35,1.1)]
 VC=['mdune21','trace','horseshoe','web','delta1','snr','namib','arcs','mcrack','hexxtal','betsi','cells_grn','shock_c','ring_g','xtal_spiral','storm42','typh43','galred','m51core','karman','eddyblue','grs','powell1','dendr','river_br','tendril','cells_red','crab_p','city_grid','spid_poly','pivot2','opencell2']
 VCP={'mdune21':(.35,.5,1.15),'trace':(.62,.45,3.0),'horseshoe':(.5,.5,1.5),'web':(.45,.4,1.0),'delta1':(.45,.4,.9),'snr':(.5,.45,.9),'namib':(.4,.72,1.1),'arcs':(.47,.5,.8),'mcrack':(.5,.5,1.05),'hexxtal':(.68,.69,1.4),'betsi':(.55,.4,.7),'cells_grn':(.4,.57,1.12),'shock_c':(.5,.35,.75),'ring_g':(.5,.5,1.95),'xtal_spiral':(.61,.52,2.1),'storm42':(.545,.445,1.5),'typh43':(.505,.455,1.02),'galred':(.503,.505,1.05),'m51core':(.507,.36,.95),'karman':(.12,.78,1.6),'eddyblue':(.475,.5,2.2),'grs':(.49,.53,1.7),'powell1':(.65,.62,1.0),'dendr':(.3,.4,1.5),'river_br':(.5,.4,.8),'tendril':(.78,.34,.9),'cells_red':(.77,.53,1.3),'crab_p':(.5,.5,.72),'city_grid':(.55,.5,.85),'spid_poly':(.5,.5,1.2),'pivot2':(.58,.45,1.4),'opencell2':(.6,.5,.9)}
-_lum=json.load(open(P+'build/lum.json')) if os.path.exists(P+'build/lum.json') else {}
-VC[12:]=sorted(VC[12:],key=lambda n:-_lum.get(n,0))
+# order found by search: the light must not reverse more than four times a second in the fastest part
+VC=['karman','hexxtal','storm42','typh43','shock_c','grs','web','cells_red','arcs','cells_grn','river_br','pivot2','namib','opencell2','delta1','m51core','trace','tendril','spid_poly','horseshoe','city_grid','mdune21','dendr','betsi','mcrack','powell1','xtal_spiral','crab_p','ring_g','eddyblue','snr','galred']
 CV=[(i*24,24)+v for i,v in enumerate(VA)]+[(192+i*12,12)+v for i,v in enumerate(VB)]+[(336+i*6,6,n,*VCP[n],0,0) for i,n in enumerate(VC[:12])]+[(408+i*3,3,n,*VCP[n],0,0) for i,n in enumerate(VC[12:])]
 def conv(k):
     i=max(j for j,s in enumerate(CV) if s[0]<=k); a,d,n,x,y,s,r,w=CV[i]; q=k-a; e=a+d if i+1<len(CV) else 480
-    if n in ('sun1','sun2','boil'): f0={'sun1':14,'sun2':24,'boil':6}[n]; n=f'{n}:{f0+q*2+1}'
+    if n in ('sun1','sun2','boil'): f0={'sun1':14,'sun2':24,'boil':6}[n]; n=f'{n}:{(9,10,13,16,19,22,23,27,30,33,34,37,40,43)[min(q,13)] if n=="sun1" else f0+q*(1 if n=="boil" else 2)+1}'
     h,W_=img(n)[0].shape[:2]; z=lambda t: s*(1+.09*np.exp(-t/3.)+.0022*t); fm=lambda t: mat(x*W_,y*h,z(t),np.deg2rad(r+w*t)); o=pic(n,fm(q),fm(q+.5) if d>3 else None,170.)
     if a>=468-1: o=o
     if k>=471: o=o*(1-ease((k-470)/9.))        # everything stops
@@ -188,7 +188,7 @@ def ret(k):
         return c*VG
     return nile(k)*VG
 def cityM(k): return mat(.36*5100,.46*3400,.98-.0010*(k-112),0)
-_NK=[(192,.742,.930,1.9),(260,.728,.860,1.9),(330,.655,.70,1.75),(400,.56,.555,1.45),(450,.44,.42,1.15),(500,.47,.46,.78),(576,.485,.48,.60)]
+_NK=[(192,.742,.930,1.9),(260,.728,.860,1.9),(330,.655,.70,1.75),(400,.56,.575,1.45),(450,.44,.455,1.15),(500,.47,.490,.80),(576,.485,.505,.62)]
 _nf=np.arange(170,620); _nx,_ny=(gf(np.array([_key(f,[(a[0],a[j]) for a in _NK]) for f in _nf]),16) for j in (1,2)); _nz=np.exp(gf(np.array([_key(f,[(a[0],np.log(a[3])) for a in _NK]) for f in _nf]),16))
 def nile(k):
     fm=lambda t: mat(*[np.interp(t,_nf,_nx)*5100,np.interp(t,_nf,_ny)*3400],np.interp(t,_nf,_nz),0.); o=pic('nile_ob',fm(k),fm(k+.5),260.); return o*(1-ease((k-540)/34.))
@@ -202,10 +202,10 @@ LAB+=[(C0+a,C0+b,t) for a,b,t in [(76,116,'clouds, off Peru'),(148,188,'a city, 
 LAB+=[(R0+a,R0+b,t) for a,b,t in [(48,112,'galaxies'),(150,206,'a city, Azerbaijan'),(262,372,'the Nile, at night')]]
 def words(im,f):
     T=text
-    im=T(im,['Nature is','an endless combination'],f,26,104,sz=84,step=8); im=T(im,['and repetition'],f,112,142,sz=84,step=8); im=T(im,['of a very few laws.'],f,146,188,sz=84,step=6)
+    im=T(im,['Nature is','an endless combination'],f,26,104,sz=84,step=8); im=T(im,['and repetition'],f,112,138,sz=84,step=8); im=T(im,['of a very few laws.'],f,146,188,sz=84,step=6)
     for a,w in ((B0+4,'branch'),(S0+16,'spiral'),(W0+52,'wave'),(C0+52,'cell')): im=T(im,[w],f,a,a+66,sz=118,y=1330,step=0,fade=8)
-    im=T(im,['She delights in'],f,V0+4,V0+42,sz=84); im=T(im,['startling us'],f,V0+48,V0+90,sz=84); im=T(im,['with resemblances'],f,V0+96,V0+186,sz=84); im=T(im,['in the most'],f,V0+198,V0+236,sz=84); im=T(im,['unexpected quarters.'],f,V0+242,V0+330,sz=84)
-    im=T(im,['She hums the old','well-known air'],f,R0+40,R0+150,sz=84,step=8); im=T(im,['through innumerable','variations.'],f,R0+424,R0+538,sz=84,step=10); im=T(im,['Emerson, History, 1841'],f,R0+470,R0+538,sz=46,y=1630,st='400-italic',step=0,fade=14)
+    im=T(im,['She delights in'],f,V0+4,V0+40,sz=84); im=T(im,['startling us'],f,V0+48,V0+88,sz=84); im=T(im,['with resemblances'],f,V0+96,V0+186,sz=84); im=T(im,['in the most'],f,V0+198,V0+234,sz=84); im=T(im,['unexpected quarters.'],f,V0+242,V0+330,sz=84)
+    im=T(im,['She hums the old','well-known air'],f,R0+40,R0+150,sz=84,step=8); im=T(im,['through innumerable','variations.'],f,R0+432,R0+540,sz=84,step=10,y=1500); im=T(im,['Emerson, History, 1841'],f,R0+474,R0+540,sz=46,y=1738,st='400-italic',step=0,fade=14)
     for a,b,t in LAB: im=T(im,[t],f,a,b,sz=52,y=1650 if a>=R0 else 1540,st='500-italic',step=0,fade=8)
     return im
 def picture(f):

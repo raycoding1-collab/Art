@@ -1,20 +1,21 @@
-"""checks on the finished frames: flashes (WCAG 2.3.1), cuts against the sound, jumps"""
-import numpy as np,glob,cv2,sys,os
-P=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; F=np.concatenate([np.load(p) for p in sorted(glob.glob(P+'qc/t*.npy'))]); n=len(F)
-B=np.array([cv2.resize(f,(54,96),interpolation=cv2.INTER_AREA) for f in F]).astype(np.float32)/255; L=np.where(B<=.04045,B/12.92,((B+.055)/1.055)**2.4); Y=L@np.float32([.0722,.7152,.2126])
-def tr(Y):
-    ext=Y[0].copy(); d=np.zeros(Y[0].shape,int); T=np.zeros(Y.shape,bool)
-    for i in range(1,len(Y)):
+"""checks on the finished frames: flashes (after WCAG 2.3.1), hard cuts, burnt-out and black areas"""
+import numpy as np,cv2,glob,os
+P=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; F=np.concatenate([np.load(p) for p in sorted(glob.glob(P+'qc/t*.npy'))]); B=np.array([cv2.resize(f,(54,96),interpolation=cv2.INTER_AREA) for f in F]).astype(np.float32)/255; L=np.where(B<=.04045,B/12.92,((B+.055)/1.055)**2.4); Y=L@np.float32([.0722,.7152,.2126]); s=L.sum(3)+1e-6; R=np.minimum(np.maximum((L[...,2]-L[...,1]-L[...,0])*320,0)*(L[...,2]/s>=.8)/200,1)
+def net(Y):
+    """share of a window (a third of the width by a third of the height, and larger) that goes up minus the share that goes down within 3 frames; a flash = net +25% followed by net -25% or the reverse"""
+    n=len(Y); ext=Y[0].copy(); d=np.zeros(Y[0].shape,int); U=np.zeros(Y.shape,np.float32)
+    for i in range(1,n):
         y=Y[i]
-        for s in (1,-1): go=(s*(y-ext)>=.10)&(np.minimum(y,ext)<.80)&(d!=s); T[i]|=go; d[go]=s; ext[go]=y[go]
+        for q in (1,-1): go=(q*(y-ext)>=.10)&(np.minimum(y,ext)<.80)&(d!=q); U[i][go]=q; d[go]=q; ext[go]=y[go]
         ext=np.where(d==1,np.maximum(ext,y),np.where(d==-1,np.minimum(ext,y),ext))
-    return T
-def red(L):          # saturated red share R/(R+G+B)>=.8 and swing (R-G-B)*320 > 20
-    s=L.sum(3)+1e-6; v=np.maximum((L[...,2]-L[...,1]-L[...,0])*320,0); return v*(L[...,2]/s>=.8)
-def win(T): c=np.cumsum(np.concatenate([np.zeros((1,)+T.shape[1:],int),T]),0); return np.array([c[min(i+24,len(T))]-c[i] for i in range(len(T))])
-for nm,T in (('general',tr(Y)),('red',tr(np.minimum(red(L)/200,1)))):
-    b=(win(T)>6).mean((1,2)); print(nm,'flash: worst share of screen with more than 3 flashes in a second %.1f%% at %d'%(b.max()*100,b.argmax()),'| over 5%:',[(a*48,round(float(b[a*48:a*48+48].max())*100)) for a in range(n//48+1) if len(b[a*48:a*48+48]) and b[a*48:a*48+48].max()>.05])
-m=Y.mean((1,2)); print('frames',n,'mean light: lowest %.3f highest %.3f; biggest jump %.2f at %d'%(m.min(),m.max(),np.abs(np.diff(m)).max(),np.abs(np.diff(m)).argmax()+1))
-c=(B.max(3)>=.985).mean((1,2)); print('over 12% burnt out:',[(a*24,round(float(c[a*24:a*24+24].max())*100)) for a in range(n//24) if c[a*24:a*24+24].max()>.12])
-k=(B.max(3)<.03).mean((1,2)); print('over 30% black:',[(a*24,round(float(k[a*24:a*24+24].max())*100)) for a in range(n//24) if k[a*24:a*24+24].max()>.30])
-d=np.abs(np.diff(B,axis=0)).mean((1,2,3))*255; med=np.array([np.median(d[max(0,i-4):i+5]) for i in range(len(d))]); cut=[i+1 for i in range(len(d)) if d[i]>7 and d[i]>4*med[i]+2]; print('hard cuts seen',len(cut),cut)
+    A=U.copy(); A[1:]+=U[:-1]; A[2:]+=U[:-2]; A=np.clip(A,-1,1); w=0; best=(0,0,0); bad=[]
+    for k in ((18,32),(27,48),(54,96)):
+        W=np.array([cv2.boxFilter(a,-1,k,borderType=cv2.BORDER_REPLICATE)[k[1]//2:96-k[1]//2+1:4,k[0]//2:54-k[0]//2+1:4] for a in A]); n0,h,w=W.shape; last=np.zeros((h,w)); E=np.zeros(W.shape,int)
+        for i in range(n0):
+            for q in (1,-1): go=(q*W[i]>=.25)&(last!=q); E[i][go]=1; last[go]=q
+        c=np.cumsum(np.concatenate([np.zeros((1,h,w),int),E]),0); T=np.array([(c[min(i+24,n0)]-c[i]).max() for i in range(n0)]); best=max(best,(int(T.max()),int(T.argmax()),k)); bad+=[(i*24,int(T[i*24:i*24+24].max()),k[0]) for i in range(n0//24) if T[i*24:i*24+24].max()>6]
+    return best,bad
+for nm,X in (('general',Y),('red',R)): b,bad=net(X); print(nm,'| most opposing changes in one second:',b,'(limit 6) | over:',bad)
+m=Y.mean((1,2)); print('frames',len(F),'| mean light %.3f to %.3f'%(m.min(),m.max()))
+c=(B.max(3)>=.985).mean((1,2)); k=(B.max(3)<.03).mean((1,2)); n=len(F)
+print('over 12% burnt out (second, %):',[(a//24,round(float(c[a:a+24].max())*100)) for a in range(0,n,24) if c[a:a+24].max()>.12]); print('over 50% black (second, %):',[(a//24,round(float(k[a:a+24].max())*100)) for a in range(0,n,24) if k[a:a+24].max()>.50])

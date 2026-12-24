@@ -69,6 +69,7 @@ def text(im,lines,f,t0,t1,sz=78,y=1376,st='500-normal',step=6,fade=5,out=8,lead=
             m=_t[k]; px=int(round(W/2-tw/2+x))-20; py=int(round(y+li*sz*lead))-20+int(round((1-a)*8)); x0,x1=max(px,0),min(px+m.shape[1],W); A[py:py+m.shape[0],x0:x1]=np.maximum(A[py:py+m.shape[0],x0:x1],m[:,x0-px:x1-px]*a)
     y0,y1=int(max(y-240,0)),min(int(y+len(lines)*sz*lead+240),H); a=A[y0:y1]; k=sz/78
     sh=cv2.GaussianBlur(a,(0,0),14*k+2)*.55+cv2.GaussianBlur(a,(0,0),44)*1.9; bg=float((im[y0:y1].mean(2)*(sh>.05)).sum()/max((sh>.05).sum(),1)); sh=(1-np.exp(-(sh*(1+.8*bg)+cv2.GaussianBlur(a,(0,0),80)*3.4*bg)))*.80*g
+    lb=cv2.GaussianBlur(im[y0:y1]@np.float32([.0722,.7152,.2126]),(0,0),7); need=np.clip(.40/np.maximum(lb*(1-sh),.05),0,1); near=1-np.exp(-(cv2.GaussianBlur(a,(0,0),13*k+4)*11+cv2.GaussianBlur(a,(0,0),46)*5)); sh=1-(1-sh)*(1-near*g*(1-need))       # deeper only where the picture is bright, so every word reads
     im[y0:y1]=im[y0:y1]*(1-sh[...,None]); a=a[...,None]*g; im[y0:y1]=im[y0:y1]*(1-a)+a*np.float32([.86,.93,.965]); return im
 # ---------- grade: warm halation, soft shoulder, gentle S-curve, grain
 def post(im,f,bloom=.34,grain=.030,sat=1.05):
