@@ -7,7 +7,7 @@ Lightning runs into a river, the river into a valley, the valley into a nerve, a
 The words are from Ralph Waldo Emerson's essay "History" (1841).
 
 - **Every picture is a real photograph, telescope, spacecraft or microscope image, or real film.** Nothing was made with an image or video generator. Code did the cutting, alignment, camera moves, masks, lettering, grading and music.
-- **The patterns are measured, not drawn.** Trunks are traced through the pictures, spiral arms are fitted by handedness, pitch and phase, waves by length and direction, and cells by their real outlines.
+- **The patterns are measured, not drawn.** Trunks are traced through the pictures, spiral arms are fitted by handedness, pitch and phase, waves by length and direction (for the clouds behind an island, the direction was judged by eye), and cells by their real outlines.
 - **The music is a theme and variations too.** One short tune is a canon for the branches, walks through all twelve keys for the spirals, gives one note to each wave, and is tiled in threes, fours and fives for the cells. A sixteenth note is exactly four frames, so picture and sound share one grid.
 
 ## Rebuild it
