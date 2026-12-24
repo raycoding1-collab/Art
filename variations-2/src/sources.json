@@ -1,14 +1,311 @@
-{"pictures":{
-"bolt":["NHQ202103170001","Lightning near the B-2 Test Stand, 17 March 2021"],
-"silver":["iss075e0253964","The Sun's glint on the Rio Grande, south-eastern Brazil, 3 July 2026"],
-"valley":["41g-36-036","Dry stream beds in the Hadhramaut Plateau, Yemen, October 1984"],
-"pine":["KSC-20260313-PH-JBS01_0152","Two bald eagles near their nest, Kennedy Space Center, 13 March 2026"],
-"eye":["iss043e078143","The eye of Typhoon Maysak, 31 March 2015"],
-"eye2":["iss043e078169","The eye of Typhoon Maysak, closer, 31 March 2015"],
-"m101":["PIA11796","Galaxy Messier 101 in infrared light, Spitzer Space Telescope"],
-"shoals2":["iss073e0880792","Sandbars and submerged dunes off Eleuthera, the Bahamas, 15 October 2025"],
-"dunes":["PIA11084","Rub al Khali, Arabia, Terra satellite (ASTER)"],
-"arcs":["PIA10237","A massive cluster of galaxies, Hubble Space Telescope"]},
-"film":{
-"waves":{"id":"jsc2023m000111_Earth_in_4K_Space_Station_Expedition_67_68_Edition","start":911,"dur":11,"vf":"select='lt(n,300)'","about":"Clouds straight below the space station"},
-"nile":{"id":"jsc2023m000111_Earth_in_4K_Space_Station_Expedition_67_68_Edition","start":2900,"dur":22,"vf":"select='between(n,270,560)',crop=2400:2784:416:0","about":"The Nile delta and the Nile at night"}}}
+{
+ "clips": {
+  "ctenophore": {
+   "file": "ctenophore.mp4",
+   "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2021/07/ctenophore-1080p.mp4",
+   "fps": 29.97002997002997,
+   "clean": 1,
+   "by": "NOAA Ocean Exploration, 2021 ROV Shakedown",
+   "about": "Comb jelly, Uchupi Canyon, 1,050 m, 2021",
+   "interlaced": 1,
+   "page": "https://oceanexplorer.noaa.gov/multimedia/video-playlist-ex2103-ctenophore/"
+  },
+  "iridogorgia": {
+   "file": "iridogorgia.mp4",
+   "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2026/08/ex2605-dive02-iridogorgia-hd.mp4",
+   "fps": 59.94005994005994,
+   "clean": 1,
+   "by": "NOAA Ocean Exploration, 2026 Cook Islands ROV Exploration",
+   "about": "Spiral coral (Iridogorgia), slope of Rarotonga, 3,372 m, 2026",
+   "page": "https://oceanexplorer.noaa.gov/multimedia/iridigorgia-coral/"
+  },
+  "siphonophore": {
+   "file": "siphonophore.mp4",
+   "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2021/02/ex1708-siphonophore.mp4",
+   "fps": 29.97002997002997,
+   "clean": 1,
+   "by": "NOAA Ocean Exploration, Deep-Sea Symphony: Exploring the Musicians Seamounts",
+   "about": "Siphonophore, Musicians Seamounts, about 800 m, 2017",
+   "interlaced": 1,
+   "page": "https://oceanexplorer.noaa.gov/multimedia/video-shorts-ex1708-siphonophore/"
+  },
+  "poralia": {
+   "file": "poralia.mp4",
+   "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2021/02/ex1803-jelly.mp4",
+   "fps": 29.97002997002997,
+   "clean": 1,
+   "by": "NOAA Ocean Exploration, Gulf of Mexico 2018",
+   "about": "Jellyfish (Poralia), Gulf of Mexico, 1,054 m, 2018",
+   "interlaced": 1,
+   "page": "https://oceanexplorer.noaa.gov/multimedia/video-shorts-ex1803-jelly/"
+  },
+  "relicanthus": {
+   "file": "relicanthus.mp4",
+   "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2026/09/ex2502-dive08-0326-anemone_1920x1080.mp4",
+   "fps": 29.97002997002997,
+   "clean": 1,
+   "by": "NOAA Ocean Exploration, 2025 Beyond the Blue",
+   "about": "Relicanthus daphneae, Ka‘ena Slope, 2025",
+   "page": "https://oceanexplorer.noaa.gov/multimedia/anemone-6/"
+  },
+  "octopus": {
+   "file": "octopus.mp4",
+   "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2021/05/ex1404-octopus1.mp4",
+   "fps": 29.97002997002997,
+   "clean": 1,
+   "by": "NOAA Ocean Exploration, Exploring Atlantic Canyons and Seamounts 2014",
+   "about": "Octopus, Atlantic canyons and seamounts, 2014",
+   "interlaced": 1,
+   "page": "https://oceanexplorer.noaa.gov/multimedia/video-shorts-ex1404-octopus1/"
+  },
+  "canyons": {
+   "file": "canyons.mp4",
+   "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2018/06/BIO_HIGHLIGHT.mp4",
+   "fps": 29.97002997002997,
+   "clean": 1,
+   "by": "NOAA Ocean Exploration, 2016 Hohonu Moana",
+   "about": "Coral with open polyps, submarine canyon dives, 2016",
+   "page": "https://oceanexplorer.noaa.gov/multimedia/edu-themes-canyons-media-video-multimedia-bio-highlight/"
+  },
+  "sponge": {
+   "file": "sponge.mp4",
+   "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2026/10/ex2606-dive07-sponge.mp4",
+   "fps": 29.97002997002997,
+   "clean": 1,
+   "by": "NOAA Ocean Exploration, 2026 American Samoa ROV + Mapping Exploration",
+   "about": "Stalked glass sponge, East Muliāva Seamount, 3,825 m, 2026",
+   "page": "https://oceanexplorer.noaa.gov/multimedia/large-deep-sea-glass-sponge/"
+  },
+  "brisingid": {
+   "file": "brisingid.mp4",
+   "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2026/10/ex2605-dive09-seastar.mp4",
+   "fps": 29.97002997002997,
+   "clean": 1,
+   "by": "NOAA Ocean Exploration, 2026 Cook Islands ROV Exploration",
+   "about": "Brisingid sea star among nodules, abyssal plain, Cook Islands, 5,600 m, 2026",
+   "page": "https://oceanexplorer.noaa.gov/multimedia/sea-star-9/"
+  },
+  "ripples": {
+   "file": "ripples.mp4",
+   "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2026/09/ex2605-dive03-anemones-shrimp.mp4",
+   "fps": 29.97002997002997,
+   "clean": 1,
+   "by": "NOAA Ocean Exploration, 2026 Cook Islands ROV Exploration",
+   "about": "Rippled sea floor south-west of Palmerston Island, 965 m, 2026",
+   "page": "https://oceanexplorer.noaa.gov/multimedia/anemones-and-shrimp/"
+  },
+  "squid": {
+   "file": "squid.mp4",
+   "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2021/05/ex1905-whiplash-squid.mp4",
+   "fps": 29.97002997002997,
+   "clean": 1,
+   "by": "NOAA Ocean Exploration, Deep Connections 2019",
+   "about": "Whiplash squid, Kinlan Canyon, 1,030 m, 2019",
+   "interlaced": 1,
+   "page": "https://oceanexplorer.noaa.gov/multimedia/video-shorts-ex1905-whiplash-squid/"
+  },
+  "trachymedusa": {
+   "file": "trachymedusa.mp4",
+   "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2021/03/ex1502-jelly1.mp4",
+   "fps": 29.97002997002997,
+   "clean": 1,
+   "by": "NOAA Ocean Exploration, Océano Profundo 2015: Exploring Puerto Rico’s Seamounts, Trenches, and Troughs",
+   "about": "Trachymedusa, Mona Canyon, 3,900 m, 2015",
+   "interlaced": 1,
+   "page": "https://oceanexplorer.noaa.gov/multimedia/video-shorts-ex1502-jelly1/"
+  },
+  "redstar": {
+   "file": "redstar.mp4",
+   "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2026/10/ex2606-dive05-rock.mp4",
+   "fps": 29.97002997002997,
+   "clean": 1,
+   "by": "NOAA Ocean Exploration, 2026 American Samoa ROV + Mapping Exploration",
+   "about": "Red brisingid sea star, seamount in American Samoa, 2,470 m, 2026",
+   "page": "https://oceanexplorer.noaa.gov/multimedia/life-on-a-rock/"
+  },
+  "featherstar": {
+   "file": "featherstar.mp4",
+   "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2019/08/EX1606_VID_20160802_DIVE03_DELILAH_SEAMOUNT_1920x1080.mp4",
+   "fps": 29.97002997002997,
+   "clean": 1,
+   "by": "NOAA Ocean Exploration, Deepwater Wonders of Wake",
+   "about": "Feather stars on coral, guyot near Wake Island, 2016",
+   "interlaced": 1,
+   "page": "https://oceanexplorer.noaa.gov/multimedia/edu-themes-deep-sea-corals-media-video-multimedia-delilah/"
+  },
+  "lobate": {
+   "file": "lobate.mp4",
+   "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2021/05/ex1803-ctenophore1.mp4",
+   "fps": 29.97002997002997,
+   "clean": 1,
+   "by": "NOAA Ocean Exploration, Gulf of Mexico 2018",
+   "about": "Lobate comb jelly, Gulf of Mexico, 770 m, 2018",
+   "interlaced": 1,
+   "page": "https://oceanexplorer.noaa.gov/multimedia/video-shorts-ex1803-ctneophore1/"
+  },
+  "cyclone": {
+   "file": "cyclone.mkv",
+   "nasa": "jsc2022m000172_Earth_in_4K_Expedition_65_Edition",
+   "start": 780,
+   "dur": 26,
+   "fps": 29.97002997002997,
+   "turn": 1,
+   "noisy": 1,
+   "by": "NASA",
+   "about": "A storm from the space station",
+   "repeats": [
+    5,
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  "coast": {
+   "file": "coast.mkv",
+   "nasa": "jsc2023m000111_Earth_in_4K_Space_Station_Expedition_67_68_Edition",
+   "start": 2190,
+   "dur": 36,
+   "fps": 29.97002997002997,
+   "turn": 1,
+   "noisy": 1,
+   "by": "NASA",
+   "about": "City lights from the space station",
+   "repeats": [
+    5,
+    [
+     4
+    ]
+   ]
+  },
+  "nile": {
+   "file": "nile.mkv",
+   "nasa": "jsc2023m000111_Earth_in_4K_Space_Station_Expedition_67_68_Edition",
+   "start": 2900,
+   "dur": 22,
+   "fps": 29.97002997002997,
+   "turn": 1,
+   "noisy": 1,
+   "by": "NASA",
+   "about": "The Nile at night from the space station",
+   "repeats": [
+    5,
+    [
+     0
+    ]
+   ]
+  },
+  "cells": {
+   "file": "cells.mkv",
+   "nasa": "jsc2022m000172_Earth_in_4K_Expedition_65_Edition",
+   "start": 2172,
+   "dur": 32,
+   "fps": 29.97002997002997,
+   "turn": 1,
+   "noisy": 1,
+   "by": "NASA",
+   "about": "Cloud cells from the space station",
+   "repeats": [
+    20,
+    [
+     12
+    ]
+   ]
+  },
+  "aurora": {
+   "file": "aurora.mkv",
+   "nasa": "jsc2023m000111_Earth_in_4K_Space_Station_Expedition_67_68_Edition",
+   "start": 521,
+   "dur": 26,
+   "fps": 29.97002997002997,
+   "turn": 1,
+   "noisy": 1,
+   "by": "NASA",
+   "about": "Aurora from the space station"
+  },
+  "aurora2": {
+   "file": "aurora2.mkv",
+   "nasa": "jsc2022m000172_Earth_in_4K_Expedition_65_Edition",
+   "start": 1920,
+   "dur": 26,
+   "fps": 29.97002997002997,
+   "turn": 1,
+   "noisy": 1,
+   "by": "NASA",
+   "about": "Aurora over a storm, from the space station",
+   "repeats": [
+    10,
+    [
+     2,
+     5,
+     8
+    ]
+   ]
+  },
+  "cloudsea": {
+   "file": "cloudsea.avi",
+   "url": "https://cdn.eso.org/videos/ultra_hd_broadcast/farid_char_05.avi",
+   "page": "https://www.eso.org/public/videos/farid_char_05/",
+   "fps": 25,
+   "by": "ESO/F. Char",
+   "about": "Ocean of clouds at the edge of the Atacama desert"
+  },
+  "sunset": {
+   "file": "sunset.mp4",
+   "url": "https://cdn.eso.org/videos/ultra_hd/LaSillaSunset-11-2022-LC.mp4",
+   "page": "https://www.eso.org/public/videos/LaSillaSunset-11-2022-LC/",
+   "fps": 25,
+   "by": "ESO/L. Calçada",
+   "about": "Sunset from La Silla"
+  },
+  "stars": {
+   "file": "stars.mp4",
+   "url": "https://cdn.eso.org/videos/ultra_hd/pao-atmw.mp4",
+   "page": "https://www.eso.org/public/videos/pao-atmw/",
+   "fps": 25,
+   "by": "ESO/B. Tafreshi (twanight.org)",
+   "about": "The Milky Way over Paranal"
+  },
+  "milkyway": {
+   "file": "milkyway.mp4",
+   "url": "https://cdn.eso.org/videos/ultra_hd/paranaltimelapse12n.mp4",
+   "page": "https://www.eso.org/public/videos/paranaltimelapse12n/",
+   "fps": 25,
+   "by": "ESO/C. Malin (christophmalin.com)",
+   "about": "The Milky Way setting at Paranal"
+  }
+ },
+ "sounds": {
+  "moo.mp3": {
+   "url": "https://www.nps.gov/glba/learn/nature/upload/Humpback_whale_moo_etc_25Sep01-0840.mp3",
+   "about": "Humpback whale contact calls",
+   "by": "National Park Service, Glacier Bay / C. Gabriele"
+  },
+  "whup.mp3": {
+   "url": "https://www.nps.gov/glba/learn/nature/upload/Humpback_whale_whup_24Oct00-131753.mp3",
+   "about": "Humpback whale “whup” call",
+   "by": "National Park Service, Glacier Bay / C. Gabriele"
+  },
+  "momcalf.mp3": {
+   "url": "https://www.nps.gov/glba/learn/nature/upload/06_22_2020_1700-1725a_vocals_longer_MOMCALF_AMPLIFIED.mp3",
+   "about": "Humpback mother and calf, June 2020",
+   "by": "National Park Service, Glacier Bay / C. Gabriele"
+  },
+  "quiet.mp3": {
+   "url": "https://www.nps.gov/glba/learn/nature/upload/06_22_2020_1700-1725a_vocals_snip1-AMPLIFIED.mp3",
+   "about": "Humpback whales in quiet water, June 2020",
+   "by": "National Park Service, Glacier Bay / C. Gabriele"
+  },
+  "wind_light.mp3": {
+   "url": "https://www.nps.gov/nps-audiovideo/audiovideo/0f9867d8-fcf7-40d1-b846-3f7fb8100eb7.mp3",
+   "about": "Light wind on the sea, heard from below",
+   "by": "National Park Service, Glacier Bay / C. Gabriele"
+  },
+  "history.wav": {
+   "url": "https://www.eso.org/public/archives/music/wav/monell-history.wav",
+   "page": "https://www.eso.org/public/products/music/monell-history/",
+   "about": "“History”",
+   "by": "Johan B. Monell (www.johanmonell.com)"
+  }
+ }
+}

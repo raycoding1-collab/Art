@@ -1,7 +1,7 @@
-img/
-clip/
+clips/
+snd/
 out/
 qc/
+img/
+clip/
 __pycache__/
-*.mkv
-*.wav
