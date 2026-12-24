@@ -1,0 +1,7 @@
+img/
+clip/
+out/
+qc/
+__pycache__/
+*.mkv
+*.wav

@@ -1,0 +1,14 @@
+{"pictures":{
+"bolt":["NHQ202103170001","Lightning near the B-2 Test Stand, 17 March 2021"],
+"silver":["iss075e0253964","The Sun's glint on the Rio Grande, south-eastern Brazil, 3 July 2026"],
+"valley":["41g-36-036","Dry stream beds in the Hadhramaut Plateau, Yemen, October 1984"],
+"pine":["KSC-20260313-PH-JBS01_0152","Two bald eagles near their nest, Kennedy Space Center, 13 March 2026"],
+"eye":["iss043e078143","The eye of Typhoon Maysak, 31 March 2015"],
+"eye2":["iss043e078169","The eye of Typhoon Maysak, closer, 31 March 2015"],
+"m101":["PIA11796","Galaxy Messier 101 in infrared light, Spitzer Space Telescope"],
+"shoals2":["iss073e0880792","Sandbars and submerged dunes off Eleuthera, the Bahamas, 15 October 2025"],
+"dunes":["PIA11084","Rub al Khali, Arabia, Terra satellite (ASTER)"],
+"arcs":["PIA10237","A massive cluster of galaxies, Hubble Space Telescope"]},
+"film":{
+"waves":{"id":"jsc2023m000111_Earth_in_4K_Space_Station_Expedition_67_68_Edition","start":911,"dur":11,"vf":"select='lt(n,300)'","about":"Clouds straight below the space station"},
+"nile":{"id":"jsc2023m000111_Earth_in_4K_Space_Station_Expedition_67_68_Edition","start":2900,"dur":22,"vf":"select='between(n,270,560)',crop=2400:2784:416:0","about":"The Nile delta and the Nile at night"}}}
